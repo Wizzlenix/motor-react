@@ -4,12 +4,12 @@ import Reveal from '../components/Reveal';
 
 const blogRespaldo = [{
     id: 'demo-1',
-    titulo: 'Blog #1',
-    autor: 'Admin',
-    fechaPublicacion: '',
-    resumen: 'Retro Vault cierra su primer trimestre de operaciones con resultados que superaron las expectativas del equipo fundador.',
-    contenido: 'Desde la apertura de la sucursal, hemos visto llegar cada semana a más personas con consolas y juegos guardados por años, buscando venderlos, cambiarlos por crédito o simplemente darles una segunda vida en manos de otro coleccionista.',
-    imagenUrl: '',
+    titulo: 'Mantención preventiva: lo básico para cuidar tu auto',
+    autor: 'Equipo MotorHub',
+    fechaPublicacion: '2026-11-02',
+    resumen: 'Revisar aceite, filtros, frenos y presión de neumáticos a tiempo alarga la vida útil de tu motor y evita fallas inesperadas.',
+    contenido: 'Llevar al día la mantención preventiva es la forma más económica de cuidar tu vehículo. Revisa periódicamente el nivel y estado del aceite, reemplaza los filtros según el kilometraje recomendado y verifica el desgaste de pastillas y neumáticos antes de salir a carretera.',
+    imagenUrl: '/img/blog/blog-1.jpg',
 }];
 
 const ImagenBlog = ({ b }) => {

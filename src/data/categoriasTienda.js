@@ -1,5 +1,5 @@
 export const categoriasTienda = [
-    { nombre: 'Autos', img: '/img/categorias/autos.jpg', icono: 'bi-car-front-fill', desc: 'Vehículos nuevos y seminuevos listos para ti.' },
+    { nombre: 'Seguridad y Eléctrico', img: '/img/productos/ACC-006.jpg', icono: 'bi-battery-charging', desc: 'Baterías, cargadores, escáneres y seguridad para tu auto.' },
     { nombre: 'Motor', img: '/img/categorias/motor.jpg', icono: 'bi-gear-wide-connected', desc: 'Filtros, bujías, correas y todo para el corazón del auto.' },
     { nombre: 'Frenos', img: '/img/categorias/frenos.jpg', icono: 'bi-disc', desc: 'Pastillas, discos y líquidos para frenar con seguridad.' },
     { nombre: 'Suspensión', img: '/img/categorias/suspension.jpg', icono: 'bi-arrow-down-up', desc: 'Amortiguadores, resortes y dirección para un andar firme.' },

@@ -25,21 +25,25 @@ const Home = () => {
 
     const destacados = productos.slice(0, 8);
 
-    const autos = productos.filter(p => normalizar(nombreCategoria(p)) === 'autos' && (p.imagenUrl || p.img));
-    const slides = autos.length > 0
-        ? autos.map(p => ({
+    const ofertas = productos.filter(p => (p.esOferta || p.oferta) && (p.imagenUrl || p.img));
+    const baseSlides = ofertas.length > 0
+        ? ofertas.slice(0, 6)
+        : productos.filter(p => p.imagenUrl || p.img).slice(0, 6);
+
+    const slides = baseSlides.length > 0
+        ? baseSlides.map(p => ({
             id: p.id,
             img: p.imagenUrl || p.img,
             titulo: p.nombre,
-            etiqueta: 'Autos',
+            etiqueta: nombreCategoria(p) || 'Destacado',
             texto: `Desde CLP$${p.precioOferta || p.precio}`,
             to: `/detalleprod/${p.id}`,
         }))
         : [
-            { id: 'a1', img: '/img/productos/AUT-001.jpg', titulo: 'Sedán Compacto 1.6 Automático', etiqueta: 'Autos', to: '/productos?categoria=Autos' },
-            { id: 'a2', img: '/img/productos/AUT-002.jpg', titulo: 'SUV Familiar 2.0', etiqueta: 'Autos', to: '/productos?categoria=Autos' },
-            { id: 'a3', img: '/img/productos/AUT-003.jpg', titulo: 'Hatchback Urbano 1.2', etiqueta: 'Autos', to: '/productos?categoria=Autos' },
-            { id: 'a4', img: '/img/productos/AUT-004.jpg', titulo: 'Camioneta Pick-up 4x4', etiqueta: 'Autos', to: '/productos?categoria=Autos' },
+            { id: 'p1', img: '/img/productos/FRE-001.jpg', titulo: 'Pastillas de Freno Cerámicas Delanteras', etiqueta: 'Frenos', to: '/productos?categoria=Frenos' },
+            { id: 'p2', img: '/img/productos/ACE-001.jpg', titulo: 'Aceite Sintético 5W-30 4L', etiqueta: 'Aceites y Fluidos', to: '/productos?categoria=Aceites%20y%20Fluidos' },
+            { id: 'p3', img: '/img/productos/NEU-002.jpg', titulo: 'Neumático 205/55 R16 All-Season', etiqueta: 'Neumáticos', to: '/productos?categoria=Neum%C3%A1ticos' },
+            { id: 'p4', img: '/img/productos/ILU-001.jpg', titulo: 'Kit Ampolletas LED H7 (par)', etiqueta: 'Iluminación', to: '/productos?categoria=Iluminaci%C3%B3n' },
         ];
 
     const handleBuscar = (e) => {
@@ -59,7 +63,7 @@ const Home = () => {
                             <span className="etiqueta">Bienvenido a {TIENDA.nombre}</span>
                             <h1>Todo para tu auto, <span>en un solo lugar</span></h1>
                             <p className="lead">
-                                Vehículos, repuestos y accesorios de calidad. Encuentra la pieza exacta y mantén tu auto en su mejor momento.
+                                Repuestos, lubricantes y accesorios de calidad. Encuentra la pieza exacta y mantén tu auto en su mejor momento.
                             </p>
                             <form className="buscador-hero mt-4" onSubmit={handleBuscar}>
                                 <input

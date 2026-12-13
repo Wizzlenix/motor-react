@@ -2,10 +2,10 @@ import React from 'react';
 import Reveal from '../components/Reveal';
 
 const historia = [
-    'Somos una bóveda de nostalgia gamer, nacida en Chile en 2026 de la mano de un grupo de amigos apasionados por las consolas de antaño. Cansados de ver cómo la nostalgia se perdía en cajones y bodegas, decidimos crear un espacio donde esos títulos que marcaron nuestra infancia pudieran tener una segunda vida.',
-    'Contamos con una única sucursal física, donde vendemos, compramos y recibimos consolas y videojuegos retro. Ya sea que quieras hacerte con una pieza para tu colección, o que tengas guardada una consola que ya no usas y quieras darle una nueva vida, aquí encontrarás un espacio pensado para eso.',
-    'Cada equipo que pasa por nuestras manos es revisado y probado antes de llegar a las tuyas, para asegurarnos de que, cuando la enciendas, la experiencia sea tan buena como la recuerdas.',
-    'Más que una tienda, somos un punto de encuentro para quienes crecieron con un control en la mano y quieren volver a sentir esa magia.',
+    'Somos MotorHub, una tienda automotriz nacida en Chile en 2026 con el objetivo de reunir en un solo lugar repuestos, lubricantes, neumáticos y accesorios confiables para el cuidado diario de tu vehículo.',
+    'Trabajamos con un catálogo pensado para cubrir desde la mantención preventiva —como filtros, bujías, aceites y pastillas de freno— hasta el equipamiento eléctrico, iluminación y confort interior.',
+    'Cada producto que ofrecemos es seleccionado por su calidad, compatibilidad y durabilidad, para que puedas realizar tus compras con tranquilidad y recibir exactamente lo que tu auto necesita.',
+    'Más que una tienda de repuestos, buscamos acompañarte en cada kilómetro con información clara, buenos precios y atención cercana.',
 ];
 
 const equipo = [
@@ -14,10 +14,10 @@ const equipo = [
 ];
 
 const faqs = [
-    { q: '¿Compran consolas y juegos usados?', a: 'Sí, compramos y recibimos consolas y videojuegos retro que ya no uses. Si tienes equipos guardados, contáctanos a traves de nuestro formulario web y te contamos cómo funciona el proceso.' },
-    { q: '¿Tienen tienda física o solo venden online?', a: 'Contamos con una única sucursal física en Santiago, donde puedes ver, probar y retirar tus productos en persona.' },
-    { q: '¿Las consolas vienen con garantía?', a: 'Cada consola pasa por una revisión y prueba antes de ser puesta a la venta, así que puedes comprar con confianza. Consulta las condiciones específicas de garantía al momento de tu compra.' },
-    { q: '¿Qué métodos de pago aceptan?', a: 'Aceptamos Visa, Mastercard y Mercado Pago, tanto en compras presenciales como en línea.' },
+    { q: '¿Cómo sé qué repuesto o aceite es compatible con mi auto?', a: 'Puedes revisar el manual de tu vehículo o escribirnos desde nuestro formulario de contacto indicando marca, modelo y año para orientarte.' },
+    { q: '¿Tienen tienda física o solo venden online?', a: 'Contamos con sucursal física en Santiago y despacho a todo Chile para todos los repuestos, neumáticos y accesorios del catálogo.' },
+    { q: '¿Los repuestos y baterías cuentan con garantía?', a: 'Sí, todos nuestros productos nuevos cuentan con garantía por fallas de fabricación. Consulta las condiciones específicas al momento de tu compra.' },
+    { q: '¿Qué métodos de pago aceptan?', a: 'Aceptamos Visa, Mastercard, RedCompra / Débito y Mercado Pago en compras en línea.' },
 ];
 
 const Nosotros = () => {
@@ -43,7 +43,7 @@ const Nosotros = () => {
                 </div>
 
                 <Reveal className="mt-4">
-                    <div className="cita-final">¡Gracias por ser parte de esta bóveda de recuerdos!</div>
+                    <div className="cita-final">¡Gracias por confiar en MotorHub para cuidar tu auto!</div>
                 </Reveal>
 
                 <section className="seccion pb-2">
