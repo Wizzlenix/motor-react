@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { datosUbicacion } from '../Registro';
+import { datosUbicacion, buscarRegion } from '../../data/territorio';
 
 const EditarUsuario = () => {
     const { indice } = useParams();
@@ -31,7 +31,7 @@ const EditarUsuario = () => {
             fecha: user.fechaNacimiento || '',
             direccion: user.direccion || ''
         });
-        const i = datosUbicacion.findIndex((r) => r.region === user.region);
+        const i = datosUbicacion.indexOf(buscarRegion(user.region));
         setIndiceRegion(i === -1 ? '' : String(i));
         setComuna(user.comuna || '');
     }, [indice, navigate]);

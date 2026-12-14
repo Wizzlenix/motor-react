@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import AdminService from '../../services/AdminService';
+import SelectorImagen from '../../components/SelectorImagen';
 
 const CrearProd = () => {
     const navigate = useNavigate();
@@ -77,18 +78,17 @@ const CrearProd = () => {
                         <textarea name="desc" className="form-control rounded-0 border-dark" rows="2" maxLength="500" value={form.desc} onChange={handleChange}></textarea>
                     </div>
 
-                    <div className="row mt-5">
-                        <div className="col-12 col-md-6 mb-3 mb-md-0">
-                            <label className="form-label text-uppercase admin-etiqueta-form">- Seleccione la categoría -</label>
-                            <select name="categoria" className="form-select rounded-0 border-dark" required value={form.categoria} onChange={handleChange}>
-                                <option value="">Seleccione una categoría...</option>
-                                {categorias.map((cat) => (<option key={cat.id} value={cat.id}>{cat.nombre}</option>))}
-                            </select>
-                        </div>
-                        <div className="col-12 col-md-6">
-                            <label className="form-label text-uppercase admin-etiqueta-form">Ruta de la imagen</label>
-                            <input type="text" name="img" className="form-control rounded-0 border-dark" placeholder="/img/ejemplo.jpg" value={form.img} onChange={handleChange} />
-                        </div>
+                    <div className="mb-4 mt-5">
+                        <label className="form-label text-uppercase admin-etiqueta-form">- Seleccione la categoría -</label>
+                        <select name="categoria" className="form-select rounded-0 border-dark" required value={form.categoria} onChange={handleChange}>
+                            <option value="">Seleccione una categoría...</option>
+                            {categorias.map((cat) => (<option key={cat.id} value={cat.id}>{cat.nombre}</option>))}
+                        </select>
+                    </div>
+
+                    <div className="mb-3">
+                        <label className="form-label text-uppercase admin-etiqueta-form">Imagen del producto</label>
+                        <SelectorImagen valor={form.img} onChange={(ruta) => setForm((actual) => ({ ...actual, img: ruta }))} />
                     </div>
 
                     <div className="text-center mt-5 pt-3">

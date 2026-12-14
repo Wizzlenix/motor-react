@@ -105,6 +105,23 @@ class AdminService {
         const response = await adminApi.delete(`/ordenes/${id}`);
         return response.data;
     }
+
+    async subirImagen(archivo) {
+        const datos = new FormData();
+        datos.append('archivo', archivo);
+        const response = await adminApi.post('/imagenes', datos, { headers: { 'Content-Type': 'multipart/form-data' } });
+        return response.data;
+    }
+
+    async crearBlog(blog) {
+        const response = await adminApi.post('/blogs', blog);
+        return response.data;
+    }
+
+    async eliminarBlog(id) {
+        const response = await adminApi.delete(`/blogs/${id}`);
+        return response.data;
+    }
 }
 
 export default new AdminService();

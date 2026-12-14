@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { datosUbicacion } from '../Registro';
+import { datosUbicacion } from '../../data/territorio';
 import AdminService from '../../services/AdminService';
 
 const CrearUsuario = () => {

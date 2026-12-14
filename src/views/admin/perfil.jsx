@@ -1,11 +1,33 @@
-import { useContext } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ContextoUsuario } from '../../contexto/ContextoUsuario';
-import { obtenerCatalogo, obtenerCategorias } from '../../data/catalogoAdmin';
+import AdminService from '../../services/AdminService';
 
 const Perfil = () => {
     const { usuarioActivo, cerrarSesion } = useContext(ContextoUsuario);
     const navigate = useNavigate();
+    const [totales, setTotales] = useState({ productos: '-', categorias: '-', usuarios: '-', boletas: '-' });
+
+    useEffect(() => {
+        const cargarResumen = async () => {
+            try {
+                const [metricas, categorias] = await Promise.all([
+                    AdminService.obtenerMetricasDashboard(),
+                    AdminService.listarCategorias()
+                ]);
+                setTotales({
+                    productos: metricas.productosInventario,
+                    categorias: categorias.length,
+                    usuarios: metricas.usuariosRegistrados,
+                    boletas: metricas.totalCompras
+                });
+            } catch (e) {
+                console.error('Error al cargar el resumen de administración:', e);
+            }
+        };
+
+        cargarResumen();
+    }, []);
 
     const salir = () => {
         cerrarSesion();
@@ -13,10 +35,10 @@ const Perfil = () => {
     };
 
     const resumen = [
-        { titulo: 'Productos', valor: obtenerCatalogo().length, icono: 'bi-box-seam' },
-        { titulo: 'Categorías', valor: obtenerCategorias().length, icono: 'bi-tags' },
-        { titulo: 'Usuarios', valor: (JSON.parse(localStorage.getItem('lista_usuarios')) || []).length, icono: 'bi-people' },
-        { titulo: 'Boletas', valor: (JSON.parse(localStorage.getItem('boletas')) || []).length, icono: 'bi-receipt' }
+        { titulo: 'Productos', valor: totales.productos, icono: 'bi-box-seam' },
+        { titulo: 'Categorías', valor: totales.categorias, icono: 'bi-tags' },
+        { titulo: 'Usuarios', valor: totales.usuarios, icono: 'bi-people' },
+        { titulo: 'Boletas', valor: totales.boletas, icono: 'bi-receipt' }
     ];
 
     return (

@@ -221,11 +221,38 @@ body:not(.modo-admin) .caja-gris {
 body:not(.modo-admin) .logo-texto { color: var(--c-text); }
 .navbar-estilo .logo-texto, .footer-estilo .logo-texto { color: #fff; }
 
-body.modo-admin.fondo-color {
-    background: url("/img/bf-degra.svg"); background-size: cover; background-attachment: scroll;
-    color: var(--bs-body-color); font-family: var(--bs-body-font-family);
-}
+.zona-imagen { border: 2px dashed #ffc107; background: #fffbeb; border-radius: 10px; padding: 1.5rem; text-align: center; cursor: pointer; color: #1f2937; transition: background .2s ease, border-color .2s ease; }
+.zona-imagen:hover, .zona-imagen.activa { background: #fff3c4; border-color: #e0a800; }
+.zona-imagen i { display: block; font-size: 2.4rem; color: #e0a800; }
+.zona-imagen-preview { display: block; max-width: 100%; max-height: 160px; object-fit: contain; margin: 0 auto .6rem; border-radius: 6px; }
+
+body.modo-admin.fondo-color { background: #fffdf2; color: #1f2937; font-family: var(--bs-body-font-family); }
 body.modo-admin h1, body.modo-admin h2, body.modo-admin h3, body.modo-admin h4 { font-family: inherit; }
-body.modo-admin .fuente-palabras { font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif; font-weight: bold; color: #eff6ee; }
-body.modo-admin .fuente-palabras-slim { font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif; font-weight: lighter; color: white; }
-body.modo-admin .caja-gris { background-color: #3f4738; border: none; box-shadow: none; border-radius: 20px; }
+body.modo-admin .fuente-palabras { font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif; font-weight: bold; color: #1f2937; }
+body.modo-admin .fuente-palabras-slim { font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif; font-weight: lighter; color: #1f2937; }
+body.modo-admin .caja-gris { background-color: #ffc107; color: #1f2937; border: none; box-shadow: none; border-radius: 10px; }
+body.modo-admin .nav-pills .nav-link.active, body.modo-admin .nav-pills .show > .nav-link { background-color: #ffc107; color: #1f2937; }
+body.modo-admin .nav-pills .nav-link:not(.active):hover { background-color: #fff3c4; }
+body.modo-admin .btn-dark { background-color: #ffffff; border-color: #ffc107; color: #1f2937; }
+body.modo-admin .btn-dark:hover { background-color: #ffc107; border-color: #ffc107; color: #1f2937; }
+body.modo-admin .btn-primary { background-color: #ffc107; border-color: #ffc107; color: #1f2937; }
+body.modo-admin .btn-primary:hover { background-color: #e0a800; border-color: #e0a800; color: #1f2937; }
+body.modo-admin .text-primary { color: #b45309 !important; }
+body.modo-admin .bg-primary, body.modo-admin .badge.bg-dark { background-color: #ffc107 !important; color: #1f2937 !important; }
+body.modo-admin .table-dark { --bs-table-bg: #ffc107; --bs-table-color: #1f2937; --bs-table-border-color: #e0a800; }
+body.modo-admin .form-control:focus, body.modo-admin .form-select:focus { border-color: #e0a800; box-shadow: 0 0 0 .2rem rgba(255, 193, 7, .35); }
+
+.admin-kpi { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: .4rem; height: 100%; min-height: 260px; padding: 1.5rem; background: #ffffff; border: 1px solid #f3e2a0; border-top: 8px solid #ffc107; border-radius: 12px; box-shadow: 0 4px 14px rgba(31, 41, 55, .08); }
+.admin-kpi-icono { display: inline-flex; align-items: center; justify-content: center; width: 76px; height: 76px; border-radius: 50%; background: #fff3c4; color: #b45309; font-size: 2.4rem; }
+.admin-kpi-titulo { font-size: 1.1rem; font-weight: 600; color: #4b5563; }
+.admin-kpi-valor { font-size: 3.4rem; font-weight: 800; line-height: 1; color: #1f2937; }
+.admin-kpi-pie { font-size: .95rem; color: #4b5563; }
+.admin-acceso { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: .4rem; height: 100%; min-height: 260px; padding: 1.5rem; background: #ffffff; border: 1px solid #f3e2a0; border-radius: 12px; color: #1f2937; text-decoration: none; box-shadow: 0 2px 8px rgba(31, 41, 55, .06); transition: transform .2s ease, background .2s ease, box-shadow .2s ease; }
+.admin-acceso i { font-size: 3rem; color: #e0a800; transition: color .2s ease; }
+.admin-acceso h6 { font-size: 1.15rem; font-weight: 700; margin: .4rem 0 0; }
+.admin-acceso p { margin: 0; font-size: .9rem; color: #4b5563; }
+.admin-acceso:hover { transform: translateY(-5px); background: #ffc107; color: #1f2937; box-shadow: 0 12px 26px rgba(224, 168, 0, .35); }
+.admin-acceso:hover i, .admin-acceso:hover p { color: #1f2937; }
+@media (min-width: 768px) {
+    .admin-kpi, .admin-acceso { aspect-ratio: 1 / 1; min-height: 0; }
+}

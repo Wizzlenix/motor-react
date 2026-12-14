@@ -87,4 +87,31 @@ describe('vista admin de detalle de boleta', () => {
         renderizar(false);
         expect(await screen.findByText(/boleta no encontrada/i)).toBeInTheDocument();
     });
+    it('en modo editar la región filtra las comunas disponibles', async () => {
+        const { container } = renderizar(true);
+        await screen.findByDisplayValue('Calle 1');
+        const comuna = container.querySelector('[name="comuna"]');
+        expect(Array.from(comuna.options).map((o) => o.value)).toContain('Santiago');
+
+        fireEvent.change(container.querySelector('[name="region"]'), { target: { value: 'Arica y Parinacota' } });
+        expect(container.querySelector('[name="comuna"]').value).toBe('');
+        const opciones = Array.from(container.querySelector('[name="comuna"]').options).map((o) => o.value);
+        expect(opciones).toContain('Putre');
+        expect(opciones).not.toContain('Santiago');
+    });
+
+    it('guarda la región y la comuna elegidas', async () => {
+        AdminService.actualizarOrden.mockResolvedValue(boleta);
+        const { container } = renderizar(true);
+        await screen.findByDisplayValue('Calle 1');
+        fireEvent.change(container.querySelector('[name="region"]'), { target: { value: 'Arica y Parinacota' } });
+        fireEvent.change(container.querySelector('[name="comuna"]'), { target: { value: 'Putre' } });
+        fireEvent.click(screen.getByRole('button', { name: /guardar cambios/i }));
+
+        await screen.findByText(/boleta actualizada con éxito/i);
+        expect(AdminService.actualizarOrden).toHaveBeenCalledWith(
+            11,
+            expect.objectContaining({ region: 'Arica y Parinacota', comuna: 'Putre' })
+        );
+    });
 });

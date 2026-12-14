@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import AdminService from '../../services/AdminService';
+import { datosUbicacion, buscarRegion } from '../../data/territorio';
 
 const Campo = ({ etiqueta, name, valor, onChange, editable, tipo = 'text', requerido = false, col = 'col-12 col-md-6' }) => (
     <div className={`${col} mb-3`}>
@@ -70,6 +71,9 @@ const DetalleBoleta = ({ editable = false }) => {
     const cambiarCliente = (e) =>
         setBoleta({ ...boleta, cliente: { ...boleta.cliente, [e.target.name]: e.target.value } });
 
+    const cambiarRegion = (e) =>
+        setBoleta({ ...boleta, cliente: { ...boleta.cliente, region: e.target.value, comuna: '' } });
+
     const subtotalDe = (p) => (Number(p.precio) || 0) * (Number(p.cantidad) || 0);
     const total = boleta.productos.reduce((suma, p) => suma + subtotalDe(p), 0);
 
@@ -97,6 +101,8 @@ const DetalleBoleta = ({ editable = false }) => {
 
     const titulo = editable ? `Editando boleta #${boleta.numero}` : `Detalle de boleta #${boleta.numero}`;
     const c = boleta.cliente || {};
+    const regionActual = buscarRegion(c.region);
+    const comunasRegion = regionActual ? regionActual.comunas : [];
 
     return (
         <main className="col-12 col-md-9 col-xl-10 p-4 p-md-5 admin-fondo-crear">
@@ -155,8 +161,42 @@ const DetalleBoleta = ({ editable = false }) => {
                     <div className="row">
                         <Campo etiqueta="Calle" name="calle" valor={c.calle} onChange={cambiarCliente} editable={editable} requerido />
                         <Campo etiqueta="Departamento" name="departamento" valor={c.departamento} onChange={cambiarCliente} editable={editable} />
-                        <Campo etiqueta="Comuna" name="comuna" valor={c.comuna} onChange={cambiarCliente} editable={editable} requerido />
-                        <Campo etiqueta="Región" name="region" valor={c.region} onChange={cambiarCliente} editable={editable} requerido />
+                        <div className="col-12 col-md-6 mb-3">
+                            <label htmlFor="boletaRegion" className="form-label text-uppercase admin-etiqueta-form">Región</label>
+                            <select
+                                id="boletaRegion"
+                                name="region"
+                                className="form-select rounded-0 border-dark"
+                                value={regionActual ? regionActual.region : (c.region || '')}
+                                onChange={cambiarRegion}
+                                disabled={!editable}
+                                required={editable}
+                            >
+                                <option value="">Seleccione la región</option>
+                                {!regionActual && c.region && <option value={c.region}>{c.region}</option>}
+                                {datosUbicacion.map((r) => (
+                                    <option key={r.region} value={r.region}>{r.region}</option>
+                                ))}
+                            </select>
+                        </div>
+                        <div className="col-12 col-md-6 mb-3">
+                            <label htmlFor="boletaComuna" className="form-label text-uppercase admin-etiqueta-form">Comuna</label>
+                            <select
+                                id="boletaComuna"
+                                name="comuna"
+                                className="form-select rounded-0 border-dark"
+                                value={c.comuna || ''}
+                                onChange={cambiarCliente}
+                                disabled={!editable}
+                                required={editable}
+                            >
+                                <option value="">Seleccione la comuna</option>
+                                {c.comuna && !comunasRegion.includes(c.comuna) && <option value={c.comuna}>{c.comuna}</option>}
+                                {comunasRegion.map((co) => (
+                                    <option key={co} value={co}>{co}</option>
+                                ))}
+                            </select>
+                        </div>
                         <div className="col-12 mb-3">
                             <label className="form-label text-uppercase admin-etiqueta-form">Indicaciones</label>
                             <textarea

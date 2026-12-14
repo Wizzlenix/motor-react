@@ -41,6 +41,8 @@ import Perfil from './views/admin/perfil';
 import ProductosCriticos from './views/admin/productoscriticos';
 import HistorialCompras from './views/admin/historialcompras';
 import MostrarMensajes from './views/admin/mostrarmensajes';
+import MostrarBlogs from './views/admin/mostrarblogs';
+import CrearBlog from './views/admin/crearblog';
 
 import './App.css';
 
@@ -83,6 +85,8 @@ const App = () => {
           <Route path="categorias" element={<MostrarCategorias />} />
           <Route path="categorias/nueva" element={<CrearCategoria />} />
           <Route path="categorias/editar/:nombre" element={<EditarCategoria />} />
+          <Route path="blogs" element={<MostrarBlogs />} />
+          <Route path="blogs/nuevo" element={<CrearBlog />} />
           <Route path="reportes" element={<Reportes />} />
           <Route path="perfil" element={<Perfil />} />
           <Route path="productoscriticos" element={<ProductosCriticos />} />

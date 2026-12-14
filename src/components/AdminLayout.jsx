@@ -35,6 +35,9 @@ const AdminLayout = () => {
                                 <NavLink to="/admin/categorias" className={clase}><i className="bi bi-list-ul"></i>Categorías</NavLink>
                             </li>
                             <li className="nav-item">
+                                <NavLink to="/admin/blogs" className={clase}><i className="bi bi-newspaper"></i>Blogs</NavLink>
+                            </li>
+                            <li className="nav-item">
                                 <NavLink to="/admin/mostrarusuario" className={clase}><i className="bi bi-people"></i>Usuarios</NavLink>
                             </li>
                             <li className="nav-item">
