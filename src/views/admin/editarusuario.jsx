@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { datosUbicacion, buscarRegion } from '../../data/territorio';
+import AdminService from '../../services/AdminService';
 
 const EditarUsuario = () => {
     const { indice } = useParams();
@@ -15,36 +16,33 @@ const EditarUsuario = () => {
     const mostrarError = (texto) => setAviso({ tipo: 'danger', texto });
 
     useEffect(() => {
-        const usuarios = JSON.parse(localStorage.getItem('lista_usuarios')) || [];
-        const user = usuarios[indice];
-        if (!user) {
-            setNoEncontrado(true);
-            return;
-        }
-        setForm({
-            run: user.run || '',
-            nombre: user.nombre || '',
-            apellidos: user.apellidos || '',
-            correo: user.correo || '',
-            passw: user.contra || '',
-            telefono: user.telefono || '',
-            fecha: user.fechaNacimiento || '',
-            direccion: user.direccion || ''
-        });
-        const i = datosUbicacion.indexOf(buscarRegion(user.region));
-        setIndiceRegion(i === -1 ? '' : String(i));
-        setComuna(user.comuna || '');
-    }, [indice, navigate]);
+        AdminService.obtenerUsuarioPorId(indice)
+            .then((user) => {
+                setForm({
+                    run: user.run || '',
+                    nombre: user.nombre || '',
+                    apellidos: user.apellidos || '',
+                    correo: user.correo || '',
+                    passw: '',
+                    telefono: user.telefono || '',
+                    fecha: user.fechaNacimiento || '',
+                    direccion: user.direccionDefecto || ''
+                });
+                const i = datosUbicacion.indexOf(buscarRegion(user.region));
+                setIndiceRegion(i === -1 ? '' : String(i));
+                setComuna(user.comuna || '');
+            })
+            .catch(() => setNoEncontrado(true));
+    }, [indice]);
 
     const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
 
         const run = form.run.trim().toUpperCase();
         const nombre = form.nombre.trim();
         const apellidos = form.apellidos.trim();
-        const correo = form.correo.trim().toLowerCase();
         const passw = form.passw.trim();
         const direccion = form.direccion.trim();
 
@@ -64,38 +62,30 @@ const EditarUsuario = () => {
             mostrarError('La dirección no puede superar los 300 caracteres.');
             return;
         }
-        if (!correo.endsWith('@duoc.cl') && !correo.endsWith('@profesor.duoc.cl') && !correo.endsWith('@gmail.com')) {
-            mostrarError('Solo se permiten correos @duoc.cl, @profesor.duoc.cl o @gmail.com.');
-            return;
-        }
-        if (passw.length < 4 || passw.length > 10) {
+        if (passw !== '' && (passw.length < 4 || passw.length > 10)) {
             mostrarError('La contraseña debe tener entre 4 y 10 caracteres.');
             return;
         }
 
-        const usuarios = JSON.parse(localStorage.getItem('lista_usuarios')) || [];
-        if (usuarios.some((u, i) => i !== Number(indice) && u.correo.toLowerCase() === correo)) {
-            mostrarError('Ya existe un usuario registrado con este correo.');
-            return;
-        }
-
-        usuarios[indice] = {
-            ...usuarios[indice],
+        const datos = {
             run,
             nombre,
             apellidos,
-            correo,
-            contra: passw,
             telefono: form.telefono.trim(),
             fechaNacimiento: form.fecha,
-            direccion,
+            direccionDefecto: direccion,
             region: datosUbicacion[indiceRegion].region,
             comuna
         };
+        if (passw !== '') datos.password = passw;
 
-        localStorage.setItem('lista_usuarios', JSON.stringify(usuarios));
-        setAviso({ tipo: 'success', texto: 'Usuario actualizado con éxito.' });
-        setTimeout(() => navigate('/admin/mostrarusuario'), 1500);
+        try {
+            await AdminService.actualizarUsuario(indice, datos);
+            setAviso({ tipo: 'success', texto: 'Usuario actualizado con éxito.' });
+            setTimeout(() => navigate('/admin/mostrarusuario'), 1500);
+        } catch (error) {
+            mostrarError(error.response?.data?.error || 'No se pudo editar el usuario.');
+        }
     };
 
     if (noEncontrado) {
@@ -133,12 +123,12 @@ const EditarUsuario = () => {
 
                     <div className="mb-3">
                         <label htmlFor="r-correo" className="form-label">Correo</label>
-                        <input type="email" className="form-control" id="r-correo" name="correo" required value={form.correo} onChange={handleChange} />
+                        <input type="email" className="form-control" id="r-correo" name="correo" readOnly value={form.correo} />
                     </div>
 
                     <div className="mb-3">
                         <label htmlFor="r-passw" className="form-label">Contraseña</label>
-                        <input type="password" className="form-control" id="r-passw" name="passw" minLength="4" maxLength="10" required value={form.passw} onChange={handleChange} />
+                        <input type="password" className="form-control" id="r-passw" name="passw" minLength="4" maxLength="10" placeholder="Dejar en blanco para no cambiarla" value={form.passw} onChange={handleChange} />
                     </div>
 
                     <div className="mb-3">

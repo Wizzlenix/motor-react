@@ -86,7 +86,8 @@ const App = () => {
           <Route path="categorias/nueva" element={<CrearCategoria />} />
           <Route path="categorias/editar/:nombre" element={<EditarCategoria />} />
           <Route path="blogs" element={<MostrarBlogs />} />
-          <Route path="blogs/nuevo" element={<CrearBlog />} />
+          <Route path="blogs/nuevo" element={<CrearBlog key="nuevo" />} />
+          <Route path="blogs/editar/:id" element={<CrearBlog key="editar" />} />
           <Route path="reportes" element={<Reportes />} />
           <Route path="perfil" element={<Perfil />} />
           <Route path="productoscriticos" element={<ProductosCriticos />} />

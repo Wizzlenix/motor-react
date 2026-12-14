@@ -60,10 +60,10 @@ const MostrarBlogs = () => {
                         <div className="row mb-2 pb-2 fuente-palabras admin-encabezado-tabla">
                             <div className="col-1">ID</div>
                             <div className="col-2">Imagen</div>
-                            <div className="col-4">Título</div>
+                            <div className="col-3">Título</div>
                             <div className="col-2">Autor</div>
                             <div className="col-2">Fecha</div>
-                            <div className="col-1"></div>
+                            <div className="col-2 text-center">Acciones</div>
                         </div>
 
                         {blogs.map((blog) => (
@@ -77,10 +77,11 @@ const MostrarBlogs = () => {
                                         onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = '/img/tiendaplaceholde.png'; }}
                                     />
                                 </div>
-                                <div className="col-4">{blog.titulo}</div>
+                                <div className="col-3">{blog.titulo}</div>
                                 <div className="col-2">{blog.autor}</div>
                                 <div className="col-2">{blog.fechaPublicacion}</div>
-                                <div className="col-1">
+                                <div className="col-2 d-flex justify-content-center gap-2 flex-wrap">
+                                    <Link to={`/admin/blogs/editar/${blog.id}`} className="btn admin-btn-nuevo btn-sm">Editar</Link>
                                     <button type="button" className="btn btn-danger btn-sm" onClick={() => setPorBorrar(blog)}>Borrar</button>
                                 </div>
                             </div>

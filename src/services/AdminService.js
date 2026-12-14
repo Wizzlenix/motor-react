@@ -66,6 +66,11 @@ class AdminService {
         return response.data;
     }
 
+    async obtenerUsuarioPorId(id) {
+        const response = await adminApi.get(`/usuarios/${id}`);
+        return response.data;
+    }
+
     async crearUsuario(usuario) {
         const response = await adminApi.post('/usuarios', usuario);
         return response.data;
@@ -106,15 +111,13 @@ class AdminService {
         return response.data;
     }
 
-    async subirImagen(archivo) {
-        const datos = new FormData();
-        datos.append('archivo', archivo);
-        const response = await adminApi.post('/imagenes', datos, { headers: { 'Content-Type': 'multipart/form-data' } });
+    async crearBlog(blog) {
+        const response = await adminApi.post('/blogs', blog);
         return response.data;
     }
 
-    async crearBlog(blog) {
-        const response = await adminApi.post('/blogs', blog);
+    async actualizarBlog(id, blog) {
+        const response = await adminApi.put(`/blogs/${id}`, blog);
         return response.data;
     }
 

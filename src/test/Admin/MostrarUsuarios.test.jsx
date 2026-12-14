@@ -72,4 +72,23 @@ describe('vista admin de mostrar usuarios', () => {
         expect(await screen.findByText(/órdenes asociadas/i)).toBeInTheDocument();
         expect(screen.getByText('ana@gmail.com')).toBeInTheDocument();
     });
+
+    it('elige región y comuna con listas, igual que en boletas', async () => {
+        AdminService.actualizarUsuario.mockResolvedValue(usuario);
+        renderizar();
+        fireEvent.click(await screen.findByText('12345678'));
+        const region = screen.getByLabelText('Región');
+        const comuna = screen.getByLabelText('Comuna');
+        expect(region.tagName).toBe('SELECT');
+        expect(region.value).toBe('Región Metropolitana de Santiago');
+        expect(comuna.value).toBe('Santiago');
+
+        fireEvent.change(region, { target: { value: 'Arica y Parinacota' } });
+        expect(comuna.value).toBe('');
+        fireEvent.change(comuna, { target: { value: 'Putre' } });
+        fireEvent.click(screen.getByRole('button', { name: /guardar cambios/i }));
+
+        await screen.findByText('Usuario editado.');
+        expect(AdminService.actualizarUsuario).toHaveBeenCalledWith(5, expect.objectContaining({ region: 'Arica y Parinacota', comuna: 'Putre' }));
+    });
 });

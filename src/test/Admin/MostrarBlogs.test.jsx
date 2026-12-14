@@ -60,4 +60,11 @@ describe('vista admin de blogs', () => {
         await vi.waitFor(() => expect(AdminService.eliminarBlog).toHaveBeenCalledWith(1));
         await vi.waitFor(() => expect(screen.queryByText('Cómo elegir el aceite correcto')).not.toBeInTheDocument());
     });
+
+    it('cada blog tiene un botón para editarlo', async () => {
+        CatalogoService.obtenerBlogs.mockResolvedValue(blogs);
+        renderizar();
+        const enlaces = await screen.findAllByRole('link', { name: 'Editar' });
+        expect(enlaces.map((e) => e.getAttribute('href'))).toEqual(['/admin/blogs/editar/1', '/admin/blogs/editar/2']);
+    });
 });

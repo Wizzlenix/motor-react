@@ -12,7 +12,7 @@ vi.mock('react-router-dom', async (importOriginal) => ({
 }));
 
 vi.mock('../../services/AdminService', () => ({
-    default: { listarCategorias: vi.fn(), crearProducto: vi.fn(), subirImagen: vi.fn() }
+    default: { listarCategorias: vi.fn(), crearProducto: vi.fn() }
 }));
 
 const llenar = (container, nombre, valor) =>
@@ -78,9 +78,8 @@ describe('vista admin de crear producto', () => {
         expect(await screen.findByText(/ya existe un producto con el código/i)).toBeInTheDocument();
         expect(navigateMock).not.toHaveBeenCalled();
     });
-    it('usa la imagen subida como foto del producto', async () => {
+    it('envía al backend la ruta de imagen escrita', async () => {
         AdminService.crearProducto.mockResolvedValue({ id: 3 });
-        AdminService.subirImagen.mockResolvedValue({ url: 'http://localhost:8084/uploads/productos/nuevo.png' });
         const { container } = render(<MemoryRouter><CrearProd /></MemoryRouter>);
         await screen.findByRole('option', { name: 'Juegos' });
 
@@ -89,15 +88,13 @@ describe('vista admin de crear producto', () => {
         llenar(container, 'precio', '3490');
         llenar(container, 'stock', '10');
         llenar(container, 'categoria', '2');
-        const archivo = new File(['contenido'], 'nuevo.png', { type: 'image/png' });
-        fireEvent.drop(screen.getByRole('button', { name: /zona para arrastrar/i }), { dataTransfer: { files: [archivo] } });
-        await vi.waitFor(() => expect(container.querySelector('[name="img"]').value).toBe('http://localhost:8084/uploads/productos/nuevo.png'));
+        llenar(container, 'img', '/img/productos/filtro.png');
         await act(async () => {
             fireEvent.click(screen.getByRole('button', { name: /registrar/i }));
         });
 
         expect(AdminService.crearProducto).toHaveBeenCalledWith(
-            expect.objectContaining({ imagenUrl: 'http://localhost:8084/uploads/productos/nuevo.png' })
+            expect.objectContaining({ imagenUrl: '/img/productos/filtro.png' })
         );
     });
 });

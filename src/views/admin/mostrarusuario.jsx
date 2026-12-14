@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import AdminService from '../../services/AdminService';
+import { datosUbicacion, buscarRegion } from '../../data/territorio';
+
 const vacio = {
     run: '', nombre: '', apellidos: '', correo: '', contra: '',
     telefono: '', fechaNacimiento: '', direccion: '', region: '', comuna: ''
@@ -21,9 +23,14 @@ const MostrarUsuarios = () => {
     }, []);
 
     const seleccionar = (user) => {
-        setForm({ ...vacio, ...user, contra: '', direccion: user.direccionDefecto || '' });
+        const datos = Object.fromEntries(Object.keys(vacio).map((campo) => [campo, user[campo] ?? '']));
+        const region = buscarRegion(datos.region);
+        setForm({ ...datos, region: region ? region.region : datos.region, contra: '', direccion: user.direccionDefecto || '' });
         setIndice(user.id);
     };
+
+    const regionActual = buscarRegion(form.region);
+    const comunasRegion = regionActual ? regionActual.comunas : [];
 
     const guardarCambios = async () => {
         if (indice === '') return;
@@ -89,7 +96,7 @@ const MostrarUsuarios = () => {
                             <div className="row">
                                 <div className="col">
                                     <label htmlFor="r-correo" className="form-label">Correo</label>
-                                    <input type="email" className="form-control" id="r-correo" name="correo" required value={form.correo} onChange={handleChange} />
+                                    <input type="email" className="form-control" id="r-correo" name="correo" readOnly value={form.correo} />
                                 </div>
                                 <div className="col">
                                     <label htmlFor="r-passw" className="form-label">Contraseña</label>
@@ -111,11 +118,23 @@ const MostrarUsuarios = () => {
                             <div className="row">
                                 <div className="col">
                                     <label htmlFor="r-reg" className="form-label">Región</label>
-                                    <input className="form-control" id="r-reg" name="region" required value={form.region} onChange={handleChange} />
+                                    <select className="form-select" id="r-reg" name="region" required value={form.region} onChange={(e) => setForm({ ...form, region: e.target.value, comuna: '' })}>
+                                        <option value="">Seleccione la región</option>
+                                        {!regionActual && form.region && <option value={form.region}>{form.region}</option>}
+                                        {datosUbicacion.map((r) => (
+                                            <option key={r.region} value={r.region}>{r.region}</option>
+                                        ))}
+                                    </select>
                                 </div>
                                 <div className="col">
                                     <label htmlFor="r-comu" className="form-label">Comuna</label>
-                                    <input className="form-control" id="r-comu" name="comuna" required value={form.comuna} onChange={handleChange} />
+                                    <select className="form-select" id="r-comu" name="comuna" required value={form.comuna} onChange={handleChange}>
+                                        <option value="">Seleccione la comuna</option>
+                                        {form.comuna && !comunasRegion.includes(form.comuna) && <option value={form.comuna}>{form.comuna}</option>}
+                                        {comunasRegion.map((c) => (
+                                            <option key={c} value={c}>{c}</option>
+                                        ))}
+                                    </select>
                                 </div>
                             </div>
 

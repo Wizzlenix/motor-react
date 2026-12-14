@@ -1,6 +1,7 @@
-import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import AdminService from '../../services/AdminService';
+import CatalogoService from '../../services/CatalogoService';
 import { TIENDA } from '../../config/tienda';
 
 const fechaHoy = () => {
@@ -12,6 +13,9 @@ const fechaHoy = () => {
 
 const CrearBlog = () => {
     const navigate = useNavigate();
+    const { id } = useParams();
+    const editando = id !== undefined;
+    const [cargando, setCargando] = useState(editando);
     const [titulo, setTitulo] = useState('');
     const [autor, setAutor] = useState(`Equipo ${TIENDA.nombre}`);
     const [fechaPublicacion, setFechaPublicacion] = useState(fechaHoy());
@@ -19,28 +23,59 @@ const CrearBlog = () => {
     const [contenido, setContenido] = useState('');
     const [error, setError] = useState('');
 
+    useEffect(() => {
+        if (!editando) return;
+        CatalogoService.obtenerBlogPorId(id)
+            .then((blog) => {
+                setTitulo(blog.titulo || '');
+                setAutor(blog.autor || '');
+                setFechaPublicacion(blog.fechaPublicacion || '');
+                setImagenUrl(blog.imagenUrl || '');
+                setContenido(blog.contenido || '');
+                setCargando(false);
+            })
+            .catch(() => setError('No se pudo cargar el blog.'));
+    }, [id, editando]);
+
     const handleSubmit = async (e) => {
         e.preventDefault();
 
         try {
-            await AdminService.crearBlog({
+            const datos = {
                 titulo: titulo.trim(),
                 contenido: contenido.trim(),
                 autor: autor.trim() || null,
                 fechaPublicacion: fechaPublicacion || null,
                 imagenUrl: imagenUrl.trim() || null
-            });
+            };
+            if (editando) {
+                await AdminService.actualizarBlog(id, datos);
+            } else {
+                await AdminService.crearBlog(datos);
+            }
             navigate('/admin/blogs');
         } catch (err) {
-            setError(err.response?.data?.error || 'No se pudo crear el blog.');
+            setError(err.response?.data?.error || (editando ? 'No se pudo guardar el blog.' : 'No se pudo crear el blog.'));
         }
     };
+
+    if (cargando) {
+        return (
+            <main className="col-12 col-md-9 col-xl-10 p-4">
+                {error ? (
+                    <div className="alert alert-danger" role="alert">
+                        {error} <Link to="/admin/blogs" className="alert-link">Volver a Blogs</Link>
+                    </div>
+                ) : 'Cargando blog...'}
+            </main>
+        );
+    }
 
     return (
         <main className="col-12 col-md-9 col-xl-10 p-4 p-md-5 admin-fondo-crear">
             <div className="p-4 p-md-5 mx-auto admin-caja-formulario">
                 <div className="mb-4 p-2 text-center text-uppercase caja-gris fuente-palabras admin-titulo-formulario">
-                    Crear nuevo blog
+                    {editando ? 'Editar blog' : 'Crear nuevo blog'}
                 </div>
 
                 {error && <div className="alert alert-danger" role="alert">{error}</div>}
@@ -111,7 +146,7 @@ const CrearBlog = () => {
                     </div>
 
                     <div className="text-center mt-5 pt-3 d-flex justify-content-center gap-3 flex-wrap">
-                        <button type="submit" className="btn text-uppercase px-5 py-2 admin-btn-registrar">Registrar</button>
+                        <button type="submit" className="btn text-uppercase px-5 py-2 admin-btn-registrar">{editando ? 'Guardar cambios' : 'Registrar'}</button>
                         <Link to="/admin/blogs" className="btn text-uppercase px-5 py-2 admin-btn-registrar">Cancelar</Link>
                     </div>
                 </form>

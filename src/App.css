@@ -305,13 +305,13 @@
 
 .admin-lateral {
     background-color: #ffffff;
-    border-right: 3px solid #ffc107;
-    border-bottom: 1px solid #f3e2a0;
+    border-right: 3px solid var(--c-admin-amarillo);
+    border-bottom: 1px solid var(--c-admin-borde);
 }
 
 .admin-contenedor-logo {
     color: #1f2937;
-    border-bottom: 2px solid #ffc107;
+    border-bottom: 2px solid var(--c-admin-amarillo);
     padding-bottom: 10px;
     margin-bottom: 15px;
 }
@@ -335,7 +335,7 @@
 }
 
 .admin-contenido-principal {
-    background-color: #fffdf2;
+    background-color: #ffffff;
     min-height: 100vh;
 }
 
@@ -345,7 +345,7 @@
 }
 
 .admin-btn-nuevo {
-    background-color: #ffc107;
+    background-color: var(--c-admin-amarillo);
     color: #1f2937;
     font-weight: bold;
     text-decoration: none;
@@ -353,14 +353,14 @@
 }
 
 .admin-btn-nuevo:hover {
-    background-color: #e0a800;
+    background-color: var(--c-admin-amarillo-hover);
     color: #1f2937;
 }
 
 .admin-caja-tabla {
     background-color: #ffffff;
     border-radius: 10px;
-    border: 1px solid #f3e2a0;
+    border: 1px solid var(--c-admin-borde);
     overflow-x: auto;
 }
 
@@ -369,24 +369,24 @@
 }
 
 .admin-encabezado-tabla {
-    border-bottom: 2px solid #ffc107;
+    border-bottom: 2px solid var(--c-admin-amarillo);
     color: #1f2937;
     font-weight: bold;
 }
 
 .admin-fondo-crear {
-    background-color: #fffdf2;
+    background-color: #ffffff;
 }
 
 .admin-caja-formulario {
     background-color: #ffffff;
-    border: 1px solid #f3e2a0;
+    border: 1px solid var(--c-admin-borde);
     border-radius: 10px;
     max-width: 700px;
 }
 
 .admin-titulo-formulario {
-    background-color: #ffc107;
+    background-color: var(--c-admin-amarillo);
     color: #1f2937;
 }
 
@@ -397,8 +397,8 @@
 }
 
 .admin-btn-registrar {
-    background-color: #ffc107;
-    border: 1px solid #e0a800;
+    background-color: var(--c-admin-amarillo);
+    border: 1px solid var(--c-admin-amarillo-hover);
     color: #1f2937;
     font-weight: bold;
     border-radius: 6px;
@@ -407,7 +407,7 @@
 }
 
 .admin-btn-registrar:hover {
-    background-color: #e0a800;
+    background-color: var(--c-admin-amarillo-hover);
     color: #1f2937;
 }
 
